@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pika Portfolio</title>
+
+<style>
+/* VARIABLES THEME */
+:root {
+    --pink: #ffb6d9;
+    --darkpink: #ff4fa9;
+    --mint: #aaf0d1;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--pink);
+}
+
+/* NAVIGATION */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.spotify-player iframe {
+    border-radius: 12px;
+    width: 300px;
+    height: 152px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--darkpink);
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#clock {
+    background: var(--mint);
+    padding: 8px 14px;
+    border-radius: 12px;
+    color: var(--white);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* SECTION BOX */
+section {
+    width: 85%;
+    background: var(--white);
+    margin: 150px auto 20px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+section:target {
+    scroll-margin-top: 160px;
+}
+
+h2 {
+    color: var(--darkpink);
+    margin-top: 0;
+}
+
+/* ABOUT */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.profile-frame {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 6px solid var(--mint);
+    overflow: hidden;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CONTACT ICONS */
+.contact-icons {
+    display: flex;
+    gap: 30px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.contact-icons div {
+    text-align: center;
+}
+
+.contact-icons img {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.contact-icons img:hover {
+    transform: scale(1.1);
+}
+
+/* Education iframe */
+#education iframe {
+    width: 100%;
+    height: 600px;
+    border: none;
+    border-radius: 12px;
+}
+
+/* SKILLS BAR */
+.skill {
+    margin-bottom: 20px;
+}
+
+.skill p {
+    margin: 0 0 5px 0;
+    font-weight: bold;
+    color: var(--darkpink);
+}
+
+.skill-bar {
+    width: 100%;
+    background: var(--pink);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 25px;
+}
+
+.skill-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--mint), var(--darkpink));
+    border-radius: 12px 0 0 12px;
+    text-align: right;
+    padding-right: 10px;
+    color: var(--white);
+    font-weight: bold;
+    line-height: 25px;
+}
+
+/* GALLERY GRID */
+.gallery-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.gallery-item {
+    flex: 1 1 calc(25% - 20px);
+    text-align: center;
+}
+
+.gallery-item img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--mint);
+    margin-bottom: 10px;
+}
+
+.gallery-item p {
+    font-size: 14px;
+    color: var(--darkpink);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-left">
+        <div class="logo"><b>Pika's Portfolio</b></div>
+    </div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- SPOTIFY + CLOCK -->
+<div class="nav-below">
+    <div class="spotify-player">
+        <iframe 
+            src="https://open.spotify.com/embed/album/71rJWafKCflIm3q1NzNm7n?utm_source=generator"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media;">
+        </iframe>
+    </div>
+
+    <div id="clock"></div>
+</div>
+
+<style>
+.nav-below {
+    width: 100%;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    gap: 30px;
+    margin-top: 10px; 
+    padding: 0 20px; 
+}
+
+.nav-below .spotify-player iframe {
+    border-radius: 12px;
+    width: 300px;
+    height: 152px;
+}
+
+#clock {
+    background: var(--mint);
+    padding: 8px 14px;
+    border-radius: 12px;
+    color: var(--white);
+    font-weight: bold;
+    font-size: 14px;
+    width: 80px; 
+    text-align: center;
+}
+</style>
+<section class="welcome-section" style="
+    padding: 40px 20px;
+    text-align: center;
+    font-family: Arial;
+">
+    <h1 style="font-size: 36px; margin-bottom: 10px; font-weight: bold;">
+        Welcome to My Portfolio! 💗
+    </h1>
+    <p style="font-size: 18px; color: #555;">
+        Hi! I'm Pika — thank you for visiting my page  
+        Feel free to explore my works, experiences, and more.
+    </p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about-container">
+        <div class="profile-frame">
+            <img src="profile.jpeg" alt="Pika Photo">
+        </div>
+        <div class="about-text">
+            <h3>Hi! My name is Afiqah 💗</h3>
+            <p>
+                I am a Diploma in Information Management student from UiTM Johor, and I love learning new things.
+                I enjoy simple and meaningful moments. I love cute things, cats, and exploring new places. People 
+                describe me as a caring, kind, and friendly person.
+                <br><br>
+                Now, I am slowly improving myself to become better.
+            </p>
+        </div>
+    </div>
+</section>
+
+<style>
+.about-container {
+    display: flex;
+    align-items: flex-start; /* text starts from top */
+    gap: 30px;
+}
+
+.profile-frame {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 6px solid var(--mint);
+    overflow: hidden;
+    flex-shrink: 0; 
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-text {
+    flex: 1;
+}
+</style>
+
+<section id="resume" style="
+    padding: 40px 20px;
+    text-align: center;
+    font-family: Arial;
+">
+    <h2 style="font-size: 30px; font-weight: bold; margin-bottom: 15px;">
+        My Resume 📄
+    </h2>
+
+    <p style="font-size: 18px; color: #555; margin-bottom: 25px;">
+        Click the button below to view or download my resume.
+    </p>
+
+    <a href="https://drive.google.com/file/d/1yl8npkznj-mmgqN-rU2EwP_YVJ6ntyBM/view?usp=sharing" target="_blank" style="
+        display: inline-block;
+        padding: 12px 25px;
+        background-color: #f3b3d3;
+        color: white;
+        font-size: 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+    ">
+        View My Resume
+    </a>
+</section>
+
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2>Skills</h2>
+
+    <div class="skill">
+        <p>Communication</p>
+        <div class="skill-bar">
+            <div class="skill-fill" style="width: 80%;">80%</div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <p>Microsoft Word</p>
+        <div class="skill-bar">
+            <div class="skill-fill" style="width: 80%;">80%</div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <p>Video Editing</p>
+        <div class="skill-bar">
+            <div class="skill-fill" style="width: 75%;">75%</div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <p>Teamwork</p>
+        <div class="skill-bar">
+            <div class="skill-fill" style="width: 80%;">80%</div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <h2>Experience</h2>
+    <p>Internship & project experience will be added 💗</p>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2>Education</h2>
+    <iframe src="edu.html"></iframe>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <h2>Gallery</h2>
+    <p>Here are some of my photos 💗</p>
+
+    <!-- ROW 1 -->
+    <h3>Club Activities & Visits</h3>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="foodrun.jpeg" alt="Food Run Event">
+            <p>5 KM Food Run</p>
+        </div>
+        <div class="gallery-item">
+            <img src="agm.jpeg" alt="Anual Grand Meeting">
+            <p>SRM club Anual Grand Meeting</p>
+        </div>
+        <div class="gallery-item">
+            <img src="ims.jpeg" alt="Maxis Trip">
+            <p>IMS club Maxis Trip</p>
+        </div>
+        <div class="gallery-item">
+            <img src="colourrun.jpeg" alt="Colour Run">
+            <p>Faculty Colour Run</p>
+        </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <h3>Memories</h3>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="m1.jpeg" alt="5KM run with friends">
+            <p>5KM run with friends</p>
+        </div>
+        <div class="gallery-item">
+            <img src="m2.jpeg" alt="JB trip with friends">
+            <p>JB trip with friends</p>
+        </div>
+        <div class="gallery-item">
+            <img src="m3.jpeg" alt="KL trip with friends">
+            <p>KL trip with friends</p>
+        </div>
+        <div class="gallery-item">
+            <img src="m4.jpeg" alt="Iftar with my highschool friends">
+            <p>Iftar with my highschool friends</p>
+        </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <h3>Things i love</h3>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="coffee.jpeg" alt="coffee">
+            <p>coffee</p>
+        </div>
+        <div class="gallery-item">
+            <img src="makeup.jpeg" alt="makeup">
+            <p>makeup</p>
+        </div>
+        <div class="gallery-item">
+            <img src="cats.jpeg" alt="cats">
+            <p>cats</p>
+        </div>
+        <div class="gallery-item">
+            <img src="matcha.jpeg" alt="matcha">
+            <p>matcha</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+
+    <div class="contact-icons">
+        <div>
+            <a href="https://www.tiktok.com/@YOURUSERNAME" target="_blank">
+                <img src="tiktok.png">
+            </a>
+            <p>@pkaeun</p>
+        </div>
+
+        <div>
+            <a href="https://wa.me/60182444436" target="_blank">
+                <img src="wslogo.png">
+            </a>
+            <p>+60182444436</p>
+        </div>
+
+        <div>
+            <a href="https://instagram.com/YOURUSERNAME" target="_blank">
+                <img src="iglogo.jpg">
+            </a>
+            <p>@pkaeun</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // CLOCK
+    function updateClock() {
+        let clock = document.getElementById("clock");
+        let now = new Date();
+        clock.textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
